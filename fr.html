@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Le thermomètre de l'hémicycle</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Hi!ckathon #7 : la fièvre parlementaire n'est pas électorale, elle est institutionnelle. 1,68 million de discours, 5 parlements.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Mise en page : une colonne de lecture étroite ; chaque section = un constat, un graphique manipulable, une ligne de méthode. */
+:root {
+  --paper: #f2f5f7; --sheet: #ffffff; --ink: #13202b; --ink2: #55636f; --rule: #d6dde3;
+  --fever: #c8372a; --cool: #2a67a8; --muted: #a3adb6; --band: #e3e8ec; --tint: #fbe9e6;
+  --f-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-data: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #0e1418; --sheet: #151d23; --ink: #e6ecf0; --ink2: #9aa8b3; --rule: #27323b;
+  --fever: #ff6f5e; --cool: #6aa8ea; --muted: #5c6a75; --band: #222c34; --tint: #3a1f1c; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #0e1418; --sheet: #151d23; --ink: #e6ecf0; --ink2: #9aa8b3; --rule: #27323b;
+  --fever: #ff6f5e; --cool: #6aa8ea; --muted: #5c6a75; --band: #222c34; --tint: #3a1f1c; color-scheme: dark }
+
+body { background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 2.5rem 4rem; display: grid; gap: 3.5rem; }
+h1, h2 { font-family: var(--f-display); font-stretch: 80%; text-wrap: balance; margin: 0; letter-spacing: -.01em; }
+h1 { font-size: clamp(2.3rem, 6.5vw, 4.4rem); line-height: .98; font-weight: 850; }
+h1 em { font-style: normal; color: var(--fever); }
+h2 { font-size: clamp(1.55rem, 3.4vw, 2.2rem); line-height: 1.05; font-weight: 800; }
+p { margin: 0; max-width: 66ch; }
+.eyebrow { font-family: var(--f-data); font-size: .74rem; letter-spacing: .09em; text-transform: uppercase; color: var(--ink2); }
+.lede { font-size: 1.12rem; color: var(--ink2); max-width: 60ch; }
+b, strong { font-weight: 600; color: var(--ink); }
+.num { font-family: var(--f-data); font-variant-numeric: tabular-nums; }
+
+/* en-tête */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: end; }
+.hero-text { display: grid; gap: 1.1rem; min-width: 0; }
+.thermo { width: 74px; }
+.readings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
+.reading { padding: .9rem 1rem .2rem 0; display: grid; gap: .25rem; min-width: 0; }
+.reading + .reading { padding-left: 1rem; border-left: 1px solid var(--rule); }
+.reading .v { font-family: var(--f-display); font-stretch: 75%; font-weight: 800; font-size: clamp(2rem, 5vw, 3rem); line-height: 1; }
+.reading .v.hot { color: var(--fever); }
+.reading .l { font-size: .9rem; color: var(--ink2); }
+
+/* sections */
+section { display: grid; gap: 1rem; }
+section > header { display: grid; gap: .5rem; }
+.figure { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1rem .6rem; display: grid; gap: .6rem; min-width: 0; }
+.chart { width: 100%; min-width: 0; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ftitle { font-weight: 600; font-size: .92rem; margin: 0; }
+.howto { font-size: .86rem; color: var(--ink2); max-width: 80ch; }
+.howto b { color: var(--ink); }
+.glossary { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: .9rem 1rem; display: grid; gap: .45rem; font-size: .9rem; color: var(--ink2); }
+.glossary b { color: var(--ink); }
+.method { font-size: .82rem; color: var(--ink2); max-width: 80ch; }
+.method code { font-family: var(--f-data); font-size: .78rem; }
+.controls { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.controls .lab { font-family: var(--f-data); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink2); margin-right: .3rem; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; overflow: hidden; flex-wrap: wrap; }
+.seg button { font: inherit; font-size: .82rem; padding: .32rem .8rem; background: transparent; color: var(--ink2); border: 0; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.seg button:focus-visible { outline: 2px solid var(--fever); outline-offset: -2px; }
+.two { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1rem; }
+.two.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.legend { display: flex; flex-wrap: wrap; gap: .9rem; font-size: .8rem; color: var(--ink2); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: .35rem; vertical-align: -1px; }
+.legend i.bar { border-radius: 2px; width: 16px; height: 8px; }
+
+/* carte des thèmes */
+.heat-wrap { overflow-x: auto; }
+table.heat { border-collapse: separate; border-spacing: 3px; font-size: .8rem; min-width: 640px; }
+table.heat th { font-weight: 600; text-align: left; color: var(--ink2); padding: .2rem .4rem; }
+table.heat thead th { font-weight: 500; font-size: .72rem; vertical-align: bottom; max-width: 7rem; }
+table.heat td { text-align: center; padding: .45rem .3rem; border-radius: 3px; font-family: var(--f-data); font-variant-numeric: tabular-nums; }
+
+.takeaway { border-left: 3px solid var(--fever); padding: .3rem 0 .3rem 1rem; font-size: 1.05rem; max-width: 70ch; }
+.limits { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem 2rem; }
+.limits div { display: grid; gap: .3rem; font-size: .9rem; color: var(--ink2); }
+.limits h3 { margin: 0; font-size: .95rem; color: var(--ink); }
+footer { font-size: .8rem; color: var(--ink2); border-top: 1px solid var(--rule); padding-top: 1rem; display: grid; gap: .3rem; }
+.tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--paper); font-size: .78rem; padding: .35rem .55rem;
+  border-radius: 4px; font-family: var(--f-data); z-index: 5; max-width: 260px; }
+
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; } .thermo { display: none; }
+  .two, .two.even { grid-template-columns: 1fr; }
+  .readings { grid-template-columns: 1fr; }
+  .reading + .reading { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+}
+@media (prefers-reduced-motion: no-preference) { #mercury { transition: height .9s ease, y .9s ease; } }
+</style>
+
+</head>
+<body>
+<a class="lang-switch" href="index.html" lang="en">English version</a>
+<style>.lang-switch{position:absolute;top:12px;right:16px;font:600 13px/1 system-ui,sans-serif;color:inherit;opacity:.75;text-decoration:underline;z-index:10}.lang-switch:hover{opacity:1}</style>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-text">
+      <span class="eyebrow">Hi!ckathon #7 · IA &amp; Démocratie · Étude de cas française, comparée à 4 parlements</span>
+      <h1>Ce n'est pas l'élection qui enfièvre l'hémicycle. <em>C'est l'absence de majorité.</em></h1>
+      <p class="lede">La colère paie : en ligne, un message en colère est davantage partagé (Algan et al.). Mais un hémicycle sert à bâtir des compromis, pas à mobiliser un public. On entend souvent que les Français ne croient plus en leurs élus, et que la colère de la rue a gagné l'hémicycle. Nous avons plongé un thermomètre émotionnel, corrigé pour ne plus confondre les pays avec leurs greffiers, dans <span class="num" id="n-total"></span> discours. Résultat : l'hémicycle ne s'échauffe ni avant les élections, ni pendant les Gilets jaunes. Il s'est échauffé quand l'Assemblée a perdu sa majorité absolue, en juin 2022, et le Sénat, lui, est resté calme.</p>
+    </div>
+    <svg class="thermo" viewBox="0 0 74 260" role="img" aria-label="Thermomètre">
+      <rect x="27" y="8" width="20" height="200" rx="10" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2"/>
+      <circle cx="37" cy="226" r="22" fill="var(--fever)" stroke="var(--ink)" stroke-width="2"/>
+      <rect id="mercury" x="32" y="150" width="10" height="70" rx="5" fill="var(--fever)"/>
+      <g stroke="var(--ink2)" stroke-width="1.2"><line x1="50" x2="58" y1="40" y2="40"/><line x1="50" x2="58" y1="80" y2="80"/><line x1="50" x2="58" y1="120" y2="120"/><line x1="50" x2="58" y1="160" y2="160"/></g>
+    </svg>
+  </div>
+
+  <div class="readings" id="readings"></div>
+
+  <div class="glossary">
+    <span class="eyebrow">Comment lire les chiffres</span>
+    <p><b>σ (écart-type).</b> Tous nos effets sont exprimés dans cette unité : l'écart habituel entre deux discours d'un même parlement. Un effet de <span class="num" data-k="did_XVe → XVIe_A_h_res" data-fmt="v"></span> σ paraît petit, mais il porte sur des dizaines de milliers de discours. Concrètement, le discours « moyen » de l'Assemblée passe du 50<sup>e</sup> au <span class="num" data-k="rang_sur_100_apres_decalage_2022" data-fmt="int"></span><sup>e</sup> rang sur 100 de l'échelle d'activation.</p>
+    <p><b>Les crochets [ ; ]</b> donnent la marge d'incertitude (intervalle de confiance à 95 %). Si elle contient 0, l'effet n'est pas démontré.</p>
+  </div>
+
+  <section id="thermometre">
+    <header>
+      <span class="eyebrow">1 · Étalonner</span>
+      <h2>Le premier thermomètre comptait les points d'exclamation</h2>
+      <p>En France, c'est le greffier qui écrit le « ! », pas le député. Un score qui donne du poids à la ponctuation mesure donc la langue et la retranscription autant que l'émotion. Notre score harmonisé n'utilise que des mesures calculées sur la traduction anglaise, sans ponctuation ni indices de séance.</p>
+    </header>
+    <div class="two even">
+      <div class="figure"><p class="ftitle">Combien de discours contiennent un « ! » ?</p><div class="chart" id="c-excl"></div><p class="howto">En rouge, les deux chambres françaises. Même chiffre au Sénat et à l'Assemblée : c'est la façon d'écrire des comptes rendus français.</p></div>
+      <div class="figure"><p class="ftitle">Quels ingrédients du score dépendent du pays ?</p><div class="chart" id="c-eta"></div><p class="howto"><b>Comment lire.</b> Le score d'origine additionne plusieurs ingrédients. Pour chacun, la barre indique quelle part des différences entre discours s'explique simplement par le parlement d'où il vient (statistique η²). À 0 %, l'ingrédient ne dépend pas du pays. À 7 %, connaître le parlement suffit déjà à prédire 7 % de ses variations. <b>En rouge</b>, les deux ingrédients les plus lourds du score d'origine (poids 3 et 2) : ils sont aussi parmi ceux qui dépendent le plus du pays. Ils mesurent donc en partie la langue et les greffiers, pas l'émotion.</p></div>
+    </div>
+    <p class="method">Prix de l'harmonisation : la concordance avec 300 discours annotés par un LLM passe de <span class="num" data-k="ccc_A_origine"></span> à <span class="num" data-k="ccc_A_harmonise"></span>. Comme le parlement explique encore une part de la variance du score harmonisé, nous comparons des évolutions, jamais des niveaux entre langues.</p>
+  </section>
+
+  <section id="tendances">
+    <header>
+      <span class="eyebrow">2 · Comparer chaque parlement à lui-même</span>
+      <h2>À sujet égal, la hausse fond presque partout, sauf à l'Assemblée</h2>
+      <p>Un discours sur la guerre emploie des mots plus forts qu'un discours sur le budget. Si un parlement parle davantage de guerre, sa température monte sans que le ton ait changé. Nous comparons donc des discours <b>de même sujet et de même longueur</b>. Au Congrès, la hausse passe alors de <span class="num" data-k="tendance_us_congress_A_h" data-fmt="v"></span> à <span class="num" data-k="tendance_us_congress_A_h_res" data-fmt="v"></span> σ par décennie : elle venait surtout du choix des sujets. À l'Assemblée, elle passe de <span class="num" data-k="tendance_assemblee_A_h" data-fmt="v"></span> à <span class="num" data-k="tendance_assemblee_A_h_res" data-fmt="v"></span> : l'essentiel reste, c'est la manière de parler qui a changé.</p>
+    </header>
+    <div class="figure">
+      <div class="controls"><span class="lab">Mesure</span><div class="seg" id="s-trend">
+        <button aria-pressed="false" data-v="A_h">Brute</button><button aria-pressed="true" data-v="both">Les deux</button><button aria-pressed="false" data-v="A_h_res">À sujet constant</button></div></div>
+      <div class="chart" id="c-trend"></div>
+      <div class="legend"><span><i style="background:var(--muted)"></i>brute</span><span><i style="background:var(--cool)"></i>à sujet et longueur constants</span></div>
+      <p class="howto"><b>Comment lire.</b> Chaque point indique de combien l'activation a monté en dix ans dans ce parlement (0 = stable). Gris : tous discours confondus. Bleu : à sujet et longueur égaux. Quand le bleu est bien plus près de 0 que le gris, c'est que la hausse venait des sujets abordés.</p><p class="method">Sujet mesuré par la moyenne des vecteurs de mots GloVe et les 10 thèmes du dictionnaire officiel. IC 95 % par bootstrap de journées de séance.</p>
+    </div>
+  </section>
+
+  <section id="elections">
+    <header>
+      <span class="eyebrow">3 · Hypothèse stratégique</span>
+      <h2>Avant les urnes, le thermomètre ne bouge pas</h2>
+      <p>Si la fièvre était une tactique de campagne, elle monterait dans les mois qui précèdent le vote. Sur <b class="num" data-k="electoral_n_elections_total" data-fmt="int"></b> élections, aucun effet ne dépasse ce que le hasard produit.</p>
+    </header>
+    <div class="figure">
+      <div class="chart" id="c-elec"></div>
+      <div class="legend"><span><i class="bar" style="background:var(--band)"></i>ce que donne le hasard (fausses dates)</span><span><i style="background:var(--ink)"></i>effet réel et sa marge d'incertitude</span></div>
+      <p class="howto"><b>Comment lire.</b> Chaque point compare l'activation de l'année qui précède une élection au reste de la législature (0 = aucune différence). La <b>bande grise</b> est un test du hasard : on refait exactement le même calcul en faisant semblant que les élections ont eu lieu à de fausses dates, un à trois ans plus tôt ou plus tard. La bande contient 95 % de ces faux résultats. Un vrai effet électoral devrait sortir de la bande : aucun n'en sort.</p><p class="method">Sujet et longueur neutralisés, tendance de long terme retirée, séries mensuelles.</p>
+    </div>
+  </section>
+
+  <section id="pays">
+    <header>
+      <span class="eyebrow">4 · Hypothèse « colère du pays »</span>
+      <h2>La rue s'enflamme, l'hémicycle ne suit pas</h2>
+      <p>Si l'hémicycle ne faisait que refléter la défiance et la colère des citoyens, il s'échaufferait pendant les grandes colères de rue. Il ne bouge ni au printemps de la loi Travail, ni pendant les Gilets jaunes. Et en 2022, si c'était le climat du pays, le Sénat, qui débat des mêmes textes la même année, s'échaufferait aussi. Ce n'est pas le cas.</p>
+    </header>
+    <div class="two even">
+      <div class="figure">
+        <p class="ftitle">Les colères de rue font-elles monter la température ?</p>
+        <div class="chart" id="c-rue"></div>
+        <p class="howto"><b>Comment lire.</b> Activation des 12 mois après le début du mouvement, moins celle des 12 mois avant (0 = aucun changement). La bande grise est le test du hasard (le même calcul à toutes les autres dates). Tout reste dans la bande.</p>
+      </div>
+      <div class="figure">
+        <div class="controls"><span class="lab">Mesure</span><div class="seg" id="s-seules">
+          <button aria-pressed="true" data-v="A_h_res">Activation</button><button aria-pressed="false" data-v="anger_res">Colère</button><button aria-pressed="false" data-v="V_h_res">Valence</button></div></div>
+        <div class="chart" id="c-seules"></div>
+        <div class="legend"><span><i style="background:var(--fever)"></i>Assemblée</span><span><i style="background:var(--cool)"></i>Sénat</span></div>
+        <p class="howto" id="seules-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="majorite">
+    <header>
+      <span class="eyebrow">5 · Étude de cas : la France · hypothèse institutionnelle</span>
+      <h2>Juin 2022 : l'Assemblée perd sa majorité absolue et s'échauffe, le Sénat non</h2>
+      <p><b>Pourquoi la France ?</b> C'est le seul pays de nos données où l'on dispose d'une seconde chambre pour servir de témoin. Le Sénat partage la langue de l'Assemblée, les conventions françaises de compte rendu et la même chaîne de traduction, débat des mêmes textes, mais n'a pas perdu sa majorité en 2022. C'est ce qui permet d'isoler l'effet de la majorité. Ailleurs, ce témoin manque (section 8). Les alternances de 2012 et 2017 servent de points de comparaison.</p>
+      <p class="howto"><b>Alternance</b> : changement de majorité après une élection. En 2012 et en 2017, la nouvelle majorité était <b>absolue</b> : elle pouvait voter les lois seule. En juin 2022, aucun groupe n'a la majorité absolue : la majorité est <b>relative</b>, et chaque texte doit trouver des voix ailleurs. Si un simple changement d'équipe suffisait à échauffer l'hémicycle, on le verrait aussi en 2012 et 2017.</p>
+    </header>
+    <div class="two">
+      <div class="figure">
+        <div class="controls"><span class="lab">Mesure</span><div class="seg" id="s-event">
+          <button aria-pressed="true" data-v="A_h_res">Activation</button><button aria-pressed="false" data-v="V_h_res">Valence</button><button aria-pressed="false" data-v="anger_res">Colère</button><button aria-pressed="false" data-v="exclamation_present">« ! »</button></div></div>
+        <div class="chart" id="c-event"></div>
+        <p class="howto" id="event-note"></p>
+      </div>
+      <div class="figure">
+        <div class="controls"><span class="lab">Discours</span><div class="seg" id="s-leg">
+          <button aria-pressed="true" data-v="tous">Tous</button><button aria-pressed="false" data-v="discours >= 15 mots">≥ 15 mots</button></div></div>
+        <div class="chart" id="c-leg"></div>
+        <p class="howto"><b>Comment lire.</b> Pour chaque changement de législature : de combien l'Assemblée s'est échauffée <b>de plus</b> que le Sénat (0 = autant que le Sénat). En 2012 et 2017, presque rien. En 2022, nettement plus. Le bouton « ≥ 15 mots » écarte les brèves interjections (« Très bien ! »).</p>
+      </div>
+    </div>
+    <p class="takeaway"><b>En clair.</b> Après juin 2022, l'Assemblée s'est échauffée de <b class="num" data-k="did_XVe → XVIe_A_h_res" data-fmt="sig"></b> de plus que le Sénat. Après les alternances de 2012 et 2017, ce supplément n'était que de <span class="num" data-k="moyenne_did_placebos_2012_2017" data-fmt="v"></span> σ en moyenne, soit <b class="num" data-k="ratio_did_2022_sur_moyenne_placebos" data-fmt="x"></b> fois moins.</p>
+  </section>
+
+  <section id="mecanismes">
+    <header>
+      <span class="eyebrow">6 · Ce qui change dans la parole</span>
+      <h2>Pas plus de colère : moins de coopération</h2>
+      <p>En 2022, les mots de colère et les interruptions notées n'augmentent pas plus à l'Assemblée qu'au Sénat. Ce qui distingue l'Assemblée : le vocabulaire de coopération recule et la tonalité se durcit. Comparez avec les alternances de 2012 et 2017.</p>
+    </header>
+    <div class="figure">
+      <div class="controls"><span class="lab">Transition</span><div class="seg" id="s-mech">
+        <button aria-pressed="false" data-v="XIIIe → XIVe">2012</button><button aria-pressed="false" data-v="XIVe → XVe">2017</button><button aria-pressed="true" data-v="XVe → XVIe">2022</button></div></div>
+      <div class="chart" id="c-mech"></div>
+      <p class="method">Doubles différences Assemblée − Sénat, en σ, IC 95 %. Les mesures en anglais (confrontation, coopération…) utilisent le même lexique pour les deux chambres. Le « ! » monte aussi en 2017 : c'est la dérive des conventions du Sénat.</p>
+    </div>
+  </section>
+
+  <section id="climat">
+    <header>
+      <span class="eyebrow">7 · Un climat qui colle</span>
+      <h2>Sans majorité, un orateur agité est entouré d'orateurs agités</h2>
+      <p>Les discours ne sont pas horodatés. Chacun porte seulement une date et un <b>numéro</b> dans le fichier. Nous supposons que, dans une même journée, les numéros suivent l'ordre de la séance : la plupart des numéros voisins tombent le même jour, et des discours aux numéros proches se ressemblent un peu plus que des discours éloignés. Mais le corpus ne garde qu'une partie des interventions : entre deux numéros voisins, d'autres prises de parole manquent. <b>Nous ne pouvons donc pas dire qui répond à qui.</b> Nous mesurons seulement si des interventions proches dans la journée ont une température semblable : un climat, pas une contagion.</p>
+    </header>
+    <div class="figure">
+      <div class="chart" id="c-climat"></div>
+      <div class="legend"><span><i style="background:var(--fever)"></i>Assemblée</span><span><i style="background:var(--cool)"></i>Sénat</span></div>
+      <p class="howto"><b>Comment lire.</b> 0 = deux interventions voisines ne se ressemblent pas plus que si l'on mélangeait au hasard l'ordre de la journée. Plus le point est à droite, plus l'agitation « colle » d'une intervention à l'autre. En 2022-24, la valeur de l'Assemblée double, celle du Sénat ne bouge pas.</p><p class="method">Corrélation d'activation entre numéros voisins, moins la même corrélation après mélange de l'ordre dans la journée, IC 95 % par bootstrap de journées.</p>
+    </div>
+  </section>
+
+  <section id="international">
+    <header>
+      <span class="eyebrow">8 · Comparaisons internationales</span>
+      <h2>Ailleurs : même direction, pas encore de preuve</h2>
+      <p>Les parlements sans majorité (Londres 2017, Rome 2013 et 2018) penchent du même côté que la France, plus faiblement. Testés ensemble, ils donnent <b class="num" data-k="groupe_24m_étranger sans majorité (3 épisodes)" data-fmt="v"></b> σ, avec une probabilité de <span class="num" data-k="groupe_24m_étranger sans majorité (3 épisodes)_p" data-fmt="v2"></span> d'obtenir autant par hasard : c'est suggestif, pas démontré. <b>La France est une étude de cas, pas encore une loi générale.</b> Pour aller plus loin, il faudrait, dans chaque pays, une chambre témoin ou le détail des majorités.</p>
+    </header>
+    <div class="figure">
+      <div class="controls"><span class="lab">Fenêtre</span><div class="seg" id="s-maj">
+        <button aria-pressed="false" data-v="12">12 mois</button><button aria-pressed="true" data-v="24">24 mois</button></div></div>
+      <div class="chart" id="c-maj"></div>
+      <div class="legend"><span><i style="background:var(--fever)"></i>parlement sans majorité</span><span><i style="background:var(--cool)"></i>alternance avec majorité claire</span><span><i class="bar" style="background:var(--band)"></i>95 % des fausses dates</span></div>
+      <p class="howto"><b>Comment lire.</b> Chaque ligne est un changement de majorité dans un pays. Le point indique de combien l'activation a changé entre les mois avant et les mois après (0 = aucun changement). <b>Rouge</b> : plus personne n'a la majorité. <b>Bleu</b> : alternance avec une majorité claire. La <b>bande grise</b> est le test du hasard : le même calcul fait à toutes les autres dates disponibles. Seul le cas français sort nettement de la bande ; les cas étrangers vont dans le même sens, sans en sortir.</p><p class="method">Sujet et longueur neutralisés ; France mesurée par rapport au Sénat. La fenêtre de 24 mois a été ajoutée après avoir vu celle de 12 mois ; les deux sont affichées.</p>
+    </div>
+    <div class="figure">
+      <p class="ftitle">Quels thèmes concentrent la colère, dans chaque parlement ?</p>
+      <div class="heat-wrap"><table class="heat" id="t-heat"></table></div>
+      <p class="howto"><b>Comment lire.</b> Chaque case compare, <b>à l'intérieur d'un même parlement</b>, les discours d'un thème à tous les autres. 1,0 = autant de mots de colère ; 2,0 = deux fois plus. Exemple : en Italie, les discours sur l'immigration contiennent <span class="num" data-k="ratio_colere_italia_Immigration &amp; asile" data-fmt="v1"></span> fois plus de mots de colère que les autres discours italiens. Rouge : plus de colère que d'habitude dans ce parlement ; bleu : moins. On ne compare pas un pays à un autre. Partout, immigration et défense ressortent.</p><p class="method">Colère = part des mots à la fois négatifs et très activés (lexique NRC). Thèmes détectés sur le texte original avec le dictionnaire officiel, termes polysémiques exclus.</p>
+    </div>
+  </section>
+
+  <section id="usage">
+    <header>
+      <span class="eyebrow">9 · Ce que ça change</span>
+      <h2>Une fièvre institutionnelle se gouverne</h2>
+    </header>
+    <div class="limits">
+      <div><h3>Présidence de séance</h3><p>Un baromètre harmonisé, qui tourne sur CPU en quelques minutes, signale quand le climat devient collant : c'est le moment de suspendre ou d'ouvrir un temps de compromis.</p></div>
+      <div><h3>Médias</h3><p>Ne plus comparer des points d'exclamation entre pays. Comparer des évolutions, chaque parlement face à lui-même.</p></div>
+      <div><h3>Citoyens et chercheurs</h3><p>Un protocole réplicable (groupe témoin, placebos, IC par journées) pour juger toute réforme du règlement.</p></div>
+      <div><h3>L'IA qui apaise</h3><p>Quand la coopération chute, une « machine d'Habermas » peut proposer la synthèse des points d'accord plutôt que des petites phrases.</p></div>
+    </div>
+  </section>
+
+  <section id="limites">
+    <header><span class="eyebrow">10 · Limites</span><h2>Ce que nous ne pouvons pas encore dire</h2></header>
+    <div class="limits">
+      <div><h3>Majorité ou nouveaux élus ?</h3><p>En 2022, l'Assemblée perd sa majorité et accueille de nouveaux groupes. Sans l'identité des orateurs, on ne peut pas séparer les deux effets.</p></div>
+      <div><h3>Validation par LLM</h3><p>Le score est validé sur 300 discours annotés par un LLM, sans l'Italie. Le résultat principal tient avec trois scores différents.</p></div>
+      <div><h3>Une étude de cas</h3><p>Un seul pays avec une chambre témoin, une législature traitée, longue de 24 mois. À l'étranger, l'effet va dans le même sens sans être démontré.</p></div>
+      <div><h3>Corpus échantillonné</h3><p>310 677 discours par parlement : l'ordre des interventions est incomplet, d'où « climat » et non « contagion ».</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Données : discours de l'Assemblée nationale, du Sénat, de la Chambre des communes, du Congrès des États-Unis et du Parlement italien, avec leurs mesures précalculées (Hi!ckathon #7). Calcul : Python et duckdb, CPU uniquement, moins de 20 minutes au total.</span>
+    <span>Chaque nombre de cette page est lu dans les CSV de <code>analyse_finale/resultats/</code> par <code>analyse_finale/62_export_web.py</code>.</span>
+  </footer>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+const D = {"event": {"A_h_res": [[2008.0, -0.029, -0.086, 0.024], [2008.5, 0.079, 0.042, 0.121], [2009.0, 0.019, -0.029, 0.065], [2009.5, 0.033, -0.007, 0.075], [2010.0, -0.003, -0.061, 0.048], [2010.5, 0.029, -0.014, 0.073], [2011.0, -0.003, -0.051, 0.045], [2011.5, -0.027, -0.08, 0.027], [2012.0, -0.098, -0.188, -0.019], [2012.5, 0.007, -0.057, 0.064], [2013.0, 0.028, -0.014, 0.071], [2013.5, -0.007, -0.058, 0.04], [2014.0, 0.051, -0.004, 0.113], [2014.5, 0.061, 0.005, 0.123], [2015.0, 0.065, 0.02, 0.116], [2015.5, -0.013, -0.065, 0.045], [2016.0, 0.061, 0.004, 0.123], [2016.5, 0.011, -0.061, 0.089], [2017.0, -0.021, -0.19, 0.13], [2017.5, 0.054, -0.013, 0.112], [2018.0, 0.048, 0.002, 0.107], [2018.5, 0.051, -0.01, 0.109], [2019.0, 0.041, -0.015, 0.093], [2019.5, 0.016, -0.055, 0.07], [2020.0, -0.01, -0.072, 0.047], [2020.5, 0.053, -0.002, 0.106], [2021.0, 0.043, -0.024, 0.109], [2021.5, 0.087, 0.014, 0.15], [2022.0, 0.044, -0.034, 0.123], [2022.5, 0.216, 0.155, 0.278], [2023.0, 0.119, 0.064, 0.17], [2023.5, 0.223, 0.169, 0.29], [2024.0, 0.077, 0.01, 0.147]], "anger_res": [[2008.0, 0.011, -0.027, 0.051], [2008.5, 0.033, -0.002, 0.067], [2009.0, 0.006, -0.031, 0.04], [2009.5, -0.01, -0.045, 0.027], [2010.0, 0.024, -0.015, 0.063], [2010.5, 0.02, -0.012, 0.05], [2011.0, -0.013, -0.049, 0.027], [2011.5, -0.007, -0.054, 0.036], [2012.0, -0.065, -0.169, 0.039], [2012.5, -0.002, -0.05, 0.043], [2013.0, 0.045, 0.006, 0.088], [2013.5, 0.032, -0.004, 0.066], [2014.0, 0.008, -0.037, 0.047], [2014.5, 0.012, -0.031, 0.053], [2015.0, 0.002, -0.033, 0.042], [2015.5, 0.034, -0.004, 0.08], [2016.0, -0.006, -0.04, 0.033], [2016.5, 0.021, -0.033, 0.064], [2017.0, -0.055, -0.102, 0.002], [2017.5, 0.026, -0.012, 0.065], [2018.0, 0.039, 0.005, 0.071], [2018.5, 0.035, 0.001, 0.074], [2019.0, 0.052, 0.017, 0.089], [2019.5, -0.003, -0.048, 0.035], [2020.0, 0.037, -0.009, 0.077], [2020.5, -0.013, -0.046, 0.02], [2021.0, 0.022, -0.009, 0.052], [2021.5, 0.038, -0.002, 0.076], [2022.0, 0.035, -0.024, 0.1], [2022.5, 0.049, 0.004, 0.096], [2023.0, 0.032, -0.025, 0.08], [2023.5, 0.042, -0.001, 0.09], [2024.0, 0.032, -0.008, 0.076]], "V_h_res": [[2008.0, 0.027, -0.019, 0.072], [2008.5, -0.025, -0.063, 0.012], [2009.0, -0.022, -0.061, 0.013], [2009.5, -0.017, -0.059, 0.027], [2010.0, -0.007, -0.051, 0.041], [2010.5, 0.015, -0.024, 0.053], [2011.0, 0.047, 0.001, 0.098], [2011.5, -0.045, -0.088, -0.001], [2012.0, 0.027, -0.035, 0.098], [2012.5, 0.003, -0.042, 0.051], [2013.0, 0.005, -0.039, 0.051], [2013.5, 0.021, -0.022, 0.069], [2014.0, 0.02, -0.035, 0.074], [2014.5, 0.037, -0.014, 0.081], [2015.0, 0.008, -0.038, 0.046], [2015.5, 0.063, 0.015, 0.105], [2016.0, 0.009, -0.039, 0.061], [2016.5, 0.106, 0.05, 0.163], [2017.0, 0.085, -0.028, 0.212], [2017.5, 0.074, 0.018, 0.134], [2018.0, 0.062, 0.001, 0.112], [2018.5, 0.111, 0.065, 0.159], [2019.0, 0.072, 0.028, 0.114], [2019.5, 0.032, -0.023, 0.086], [2020.0, 0.055, -0.004, 0.113], [2020.5, 0.093, 0.031, 0.155], [2021.0, 0.085, 0.033, 0.146], [2021.5, 0.063, 0.008, 0.119], [2022.0, -0.038, -0.14, 0.088], [2022.5, -0.011, -0.064, 0.043], [2023.0, -0.0, -0.053, 0.046], [2023.5, -0.045, -0.099, 0.013], [2024.0, -0.023, -0.081, 0.025]], "exclamation_present": [[2008.0, -0.001, -0.12, 0.113], [2008.5, 0.103, 0.016, 0.192], [2009.0, 0.09, 0.003, 0.175], [2009.5, 0.052, -0.037, 0.14], [2010.0, 0.003, -0.086, 0.121], [2010.5, 0.029, -0.058, 0.108], [2011.0, 0.029, -0.051, 0.111], [2011.5, -0.194, -0.312, -0.093], [2012.0, -0.112, -0.251, 0.029], [2012.5, -0.038, -0.163, 0.072], [2013.0, -0.012, -0.117, 0.102], [2013.5, 0.085, -0.011, 0.188], [2014.0, 0.069, -0.027, 0.158], [2014.5, -0.07, -0.19, 0.045], [2015.0, 0.022, -0.062, 0.098], [2015.5, 0.038, -0.042, 0.125], [2016.0, 0.025, -0.051, 0.107], [2016.5, 0.117, 0.016, 0.197], [2017.0, 0.029, -0.15, 0.228], [2017.5, 0.17, 0.078, 0.257], [2018.0, 0.105, 0.038, 0.183], [2018.5, 0.2, 0.129, 0.268], [2019.0, 0.171, 0.078, 0.252], [2019.5, 0.111, 0.024, 0.196], [2020.0, 0.344, 0.233, 0.432], [2020.5, 0.211, 0.142, 0.277], [2021.0, 0.193, 0.125, 0.263], [2021.5, 0.232, 0.151, 0.307], [2022.0, 0.274, 0.145, 0.397], [2022.5, 0.361, 0.288, 0.436], [2023.0, 0.237, 0.135, 0.335], [2023.5, 0.32, 0.237, 0.409], [2024.0, 0.32, 0.244, 0.383]]}, "leg": [["XIIIe → XIVe", "A_h_res", "tous", 0.022, -0.002, 0.046], ["XIIIe → XIVe", "A_h", "tous", 0.053, 0.02, 0.087], ["XIIIe → XIVe", "A_orig", "tous", 0.082, 0.048, 0.119], ["XIIIe → XIVe", "anger_res", "tous", 0.011, -0.007, 0.026], ["XIIIe → XIVe", "V_h_res", "tous", 0.032, 0.011, 0.054], ["XIIIe → XIVe", "A_h_res", "discours >= 15 mots", 0.017, -0.038, 0.063], ["XIIIe → XIVe", "A_h", "discours >= 15 mots", 0.063, -0.006, 0.113], ["XIIIe → XIVe", "A_orig", "discours >= 15 mots", 0.137, 0.075, 0.181], ["XIIIe → XIVe", "anger_res", "discours >= 15 mots", 0.016, 0.002, 0.031], ["XIIIe → XIVe", "V_h_res", "discours >= 15 mots", 0.029, -0.013, 0.064], ["XIVe → XVe", "A_h_res", "tous", 0.016, -0.012, 0.041], ["XIVe → XVe", "A_h", "tous", 0.066, 0.029, 0.098], ["XIVe → XVe", "A_orig", "tous", 0.08, 0.045, 0.113], ["XIVe → XVe", "anger_res", "tous", 0.009, -0.007, 0.025], ["XIVe → XVe", "V_h_res", "tous", 0.041, 0.018, 0.065], ["XIVe → XVe", "A_h_res", "discours >= 15 mots", 0.025, -0.024, 0.08], ["XIVe → XVe", "A_h", "discours >= 15 mots", 0.032, -0.02, 0.087], ["XIVe → XVe", "A_orig", "discours >= 15 mots", 0.039, -0.01, 0.09], ["XIVe → XVe", "anger_res", "discours >= 15 mots", -0.018, -0.032, -0.003], ["XIVe → XVe", "V_h_res", "discours >= 15 mots", 0.08, 0.035, 0.119], ["XVe → XVIe", "A_h_res", "tous", 0.122, 0.087, 0.156], ["XVe → XVIe", "A_h", "tous", 0.158, 0.112, 0.201], ["XVe → XVIe", "A_orig", "tous", 0.135, 0.09, 0.178], ["XVe → XVIe", "anger_res", "tous", 0.013, -0.009, 0.039], ["XVe → XVIe", "V_h_res", "tous", -0.089, -0.123, -0.057], ["XVe → XVIe", "A_h_res", "discours >= 15 mots", 0.191, 0.119, 0.26], ["XVe → XVIe", "A_h", "discours >= 15 mots", 0.195, 0.117, 0.262], ["XVe → XVIe", "A_orig", "discours >= 15 mots", 0.131, 0.065, 0.195], ["XVe → XVIe", "anger_res", "discours >= 15 mots", 0.02, 0.001, 0.041], ["XVe → XVIe", "V_h_res", "discours >= 15 mots", -0.139, -0.203, -0.08]], "elec": [["assemblee seul", 0.036, -0.01, 0.097, -0.025, 0.004, 3], ["senat seul", 0.005, -0.015, 0.024, -0.013, 0.01, 10], ["uk_commons seul", 0.005, -0.01, 0.022, -0.012, 0.023, 8], ["us_congress seul", -0.004, -0.024, 0.015, -0.006, 0.007, 16], ["italia seul", 0.002, -0.024, 0.03, -0.025, 0.025, 4], ["Assemblée − Sénat (législatives)", -0.026, -0.065, 0.013, -0.016, 0.031, 3], ["Sénat − Assemblée (sénatoriales)", 0.003, -0.032, 0.036, -0.019, 0.015, 6]], "maj": [[12, "France 2022 : majorité relative", "sans majorité", 0.052, -0.042, 0.153, -0.055, 0.073], [12, "Royaume-Uni 2017 : gouvernement minoritaire", "sans majorité", 0.023, -0.019, 0.069, -0.061, 0.064], [12, "Italie 2013 : Sénat sans majorité", "sans majorité", 0.08, 0.03, 0.134, -0.058, 0.088], [12, "Italie 2018 : parlement sans majorité", "sans majorité", -0.011, -0.091, 0.073, -0.058, 0.088], [12, "France 2017 : alternance, majorité absolue", "majorité claire", -0.018, -0.125, 0.074, -0.055, 0.073], [12, "France 2012 : alternance, majorité absolue", "majorité claire", 0.058, 0.008, 0.109, -0.055, 0.073], [12, "Royaume-Uni 2010 : coalition majoritaire", "majorité claire", 0.009, -0.041, 0.06, -0.061, 0.064], [12, "Royaume-Uni 1997 : alternance, majorité absolue", "majorité claire", -0.035, -0.078, 0.017, -0.061, 0.064], [24, "France 2022 : majorité relative", "sans majorité", 0.096, 0.025, 0.166, -0.037, 0.065], [24, "Royaume-Uni 2017 : gouvernement minoritaire", "sans majorité", 0.028, 0.002, 0.056, -0.043, 0.057], [24, "Italie 2013 : Sénat sans majorité", "sans majorité", 0.036, -0.001, 0.075, -0.038, 0.06], [24, "Italie 2018 : parlement sans majorité", "sans majorité", 0.019, -0.03, 0.068, -0.038, 0.06], [24, "France 2017 : alternance, majorité absolue", "majorité claire", 0.002, -0.065, 0.059, -0.037, 0.065], [24, "France 2012 : alternance, majorité absolue", "majorité claire", 0.026, -0.023, 0.075, -0.037, 0.065], [24, "Royaume-Uni 2010 : coalition majoritaire", "majorité claire", 0.022, -0.011, 0.059, -0.043, 0.057], [24, "Royaume-Uni 1997 : alternance, majorité absolue", "majorité claire", -0.001, -0.032, 0.035, -0.043, 0.057]], "mech": [["XIIIe → XIVe", "Interruptions notées (texte original)", 0.008, -0.009, 0.026, "native_interruption_cue"], ["XIIIe → XIVe", "Applaudissements notés", -0.204, -0.235, -0.172, "native_applause_cue"], ["XIIIe → XIVe", "Rires notés", -0.082, -0.102, -0.063, "native_laughter_cue"], ["XIIIe → XIVe", "Présence de « ! »", 0.007, -0.038, 0.05, "exclamation_present"], ["XIIIe → XIVe", "Présence de « ? »", -0.01, -0.031, 0.013, "question_present"], ["XIIIe → XIVe", "Vocabulaire de confrontation", 0.008, -0.009, 0.028, "en_confrontation_density"], ["XIIIe → XIVe", "Vocabulaire de coopération", 0.181, 0.157, 0.203, "en_cooperation_density"], ["XIIIe → XIVe", "Remerciements", 0.025, 0.008, 0.042, "en_thanks_density"], ["XIIIe → XIVe", "Adresse directe (« vous »)", 0.044, 0.02, 0.07, "en_pronoun_you_density"], ["XIIIe → XIVe", "Négations", -0.011, -0.032, 0.008, "en_negation_density"], ["XIIIe → XIVe", "Certitude", 0.002, -0.017, 0.02, "en_certainty_density"], ["XIIIe → XIVe", "Mots de colère (négatifs et activés)", 0.038, 0.02, 0.057, "ctx_negative_high_arousal_fraction"], ["XIVe → XVe", "Interruptions notées (texte original)", 0.004, -0.011, 0.018, "native_interruption_cue"], ["XIVe → XVe", "Applaudissements notés", -0.101, -0.127, -0.079, "native_applause_cue"], ["XIVe → XVe", "Rires notés", -0.025, -0.04, -0.012, "native_laughter_cue"], ["XIVe → XVe", "Présence de « ! »", 0.162, 0.119, 0.2, "exclamation_present"], ["XIVe → XVe", "Présence de « ? »", -0.06, -0.081, -0.04, "question_present"], ["XIVe → XVe", "Vocabulaire de confrontation", 0.01, -0.003, 0.023, "en_confrontation_density"], ["XIVe → XVe", "Vocabulaire de coopération", 0.005, -0.023, 0.032, "en_cooperation_density"], ["XIVe → XVe", "Remerciements", 0.001, -0.015, 0.017, "en_thanks_density"], ["XIVe → XVe", "Adresse directe (« vous »)", 0.047, 0.025, 0.066, "en_pronoun_you_density"], ["XIVe → XVe", "Négations", 0.014, -0.005, 0.031, "en_negation_density"], ["XIVe → XVe", "Certitude", 0.021, 0.005, 0.037, "en_certainty_density"], ["XIVe → XVe", "Mots de colère (négatifs et activés)", 0.014, -0.003, 0.033, "ctx_negative_high_arousal_fraction"], ["XVe → XVIe", "Interruptions notées (texte original)", -0.031, -0.067, -0.006, "native_interruption_cue"], ["XVe → XVIe", "Applaudissements notés", 0.015, 0.003, 0.027, "native_applause_cue"], ["XVe → XVIe", "Rires notés", -0.005, -0.024, 0.008, "native_laughter_cue"], ["XVe → XVIe", "Présence de « ! »", 0.109, 0.059, 0.152, "exclamation_present"], ["XVe → XVIe", "Présence de « ? »", -0.04, -0.067, -0.012, "question_present"], ["XVe → XVIe", "Vocabulaire de confrontation", 0.022, 0.008, 0.037, "en_confrontation_density"], ["XVe → XVIe", "Vocabulaire de coopération", -0.082, -0.106, -0.055, "en_cooperation_density"], ["XVe → XVIe", "Remerciements", 0.005, -0.013, 0.024, "en_thanks_density"], ["XVe → XVIe", "Adresse directe (« vous »)", 0.072, 0.044, 0.098, "en_pronoun_you_density"], ["XVe → XVIe", "Négations", -0.01, -0.033, 0.012, "en_negation_density"], ["XVe → XVIe", "Certitude", -0.007, -0.021, 0.006, "en_certainty_density"], ["XVe → XVIe", "Mots de colère (négatifs et activés)", -0.004, -0.038, 0.026, "ctx_negative_high_arousal_fraction"]], "themes": [["assemblee", "Économie & emploi", 19978, 1.001], ["assemblee", "Finances publiques", 11400, 0.991], ["assemblee", "Retraites & social", 9079, 1.084], ["assemblee", "Immigration & asile", 2842, 1.961], ["assemblee", "Europe & souveraineté", 4640, 1.17], ["assemblee", "Climat & énergie", 5834, 1.108], ["assemblee", "Santé & crise sanitaire", 7703, 1.478], ["assemblee", "Institutions & démocratie", 8471, 1.102], ["assemblee", "International & défense", 3410, 1.722], ["assemblee", "Numérique, IA & info", 3393, 1.15], ["italia", "Économie & emploi", 11346, 1.923], ["italia", "Finances publiques", 6529, 1.698], ["italia", "Retraites & social", 2681, 1.823], ["italia", "Immigration & asile", 4100, 3.031], ["italia", "Europe & souveraineté", 6343, 1.848], ["italia", "Climat & énergie", 1231, 1.878], ["italia", "Santé & crise sanitaire", 4897, 2.656], ["italia", "Institutions & démocratie", 26957, 1.408], ["italia", "International & défense", 5574, 2.53], ["italia", "Numérique, IA & info", 1240, 1.804], ["senat", "Économie & emploi", 17988, 1.351], ["senat", "Finances publiques", 11087, 1.353], ["senat", "Retraites & social", 9070, 1.389], ["senat", "Immigration & asile", 2285, 2.533], ["senat", "Europe & souveraineté", 3602, 1.4], ["senat", "Climat & énergie", 3743, 1.296], ["senat", "Santé & crise sanitaire", 6345, 1.775], ["senat", "Institutions & démocratie", 11119, 1.222], ["senat", "International & défense", 1575, 2.122], ["senat", "Numérique, IA & info", 2095, 1.343], ["uk_commons", "Économie & emploi", 24082, 0.788], ["uk_commons", "Finances publiques", 8644, 0.908], ["uk_commons", "Retraites & social", 7729, 0.866], ["uk_commons", "Immigration & asile", 4678, 1.567], ["uk_commons", "Europe & souveraineté", 11471, 0.877], ["uk_commons", "Climat & énergie", 2799, 0.979], ["uk_commons", "Santé & crise sanitaire", 9144, 1.126], ["uk_commons", "Institutions & démocratie", 11331, 0.847], ["uk_commons", "International & défense", 13789, 1.585], ["uk_commons", "Numérique, IA & info", 2016, 0.894], ["us_congress", "Économie & emploi", 16176, 1.113], ["us_congress", "Finances publiques", 14452, 1.046], ["us_congress", "Retraites & social", 8332, 0.998], ["us_congress", "Immigration & asile", 3197, 2.181], ["us_congress", "Europe & souveraineté", 764, 1.305], ["us_congress", "Climat & énergie", 2782, 1.301], ["us_congress", "Santé & crise sanitaire", 7416, 1.78], ["us_congress", "Institutions & démocratie", 1534, 1.579], ["us_congress", "International & défense", 14194, 2.204], ["us_congress", "Numérique, IA & info", 1330, 1.371]], "excl": {"assemblee": 0.246, "italia": 0.055, "senat": 0.253, "uk_commons": 0.003, "us_congress": 0.002}, "eta": [["en_confrontation_density", 1.0, 0.0], ["native_interruption_cue", 0.5, 0.0], ["native_laughter_cue", 0.3, 0.001], ["en_emphasis_density", 1.0, 0.002], ["ctx_negative_high_arousal_fraction", 3.0, 0.007], ["native_applause_cue", 0.3, 0.007], ["interruption_cue_present", 0.25, 0.008], ["repeated_punctuation_density", 1.0, 0.011], ["ctx_lexical_emotional_magnitude_mean", 1.5, 0.021], ["nrc_A_mean", 1.0, 0.022], ["nrc_V_mean_abs_neutral", 0.5, 0.027], ["mean_words_per_sentence", 2.0, 0.071], ["nrc_A_q90", 1.0, 0.074], ["exclamation_density", 3.0, 0.076]], "trend": [["assemblee", "A_h", 0.142, 0.126, 0.158, 2007, 2024], ["assemblee", "A_h_res", 0.092, 0.081, 0.102, 2007, 2024], ["italia", "A_h", 0.03, 0.016, 0.047, 2006, 2022], ["italia", "A_h_res", 0.035, 0.022, 0.047, 2006, 2022], ["senat", "A_h", 0.015, 0.004, 0.026, 1996, 2026], ["senat", "A_h_res", 0.012, 0.005, 0.021, 1996, 2026], ["uk_commons", "A_h", 0.07, 0.064, 0.076, 1988, 2019], ["uk_commons", "A_h_res", 0.01, 0.005, 0.014, 1988, 2019], ["us_congress", "A_h", 0.161, 0.154, 0.168, 1994, 2024], ["us_congress", "A_h_res", 0.028, 0.021, 0.034, 1994, 2024]], "climat": [["assemblee", "2007-12", 0.026, 0.019, 0.034], ["senat", "2007-12", 0.027, 0.018, 0.034], ["assemblee", "2012-17", 0.046, 0.036, 0.058], ["senat", "2012-17", 0.026, 0.016, 0.035], ["assemblee", "2017-22", 0.038, 0.03, 0.046], ["senat", "2017-22", 0.029, 0.02, 0.04], ["assemblee", "2022-24", 0.088, 0.071, 0.104], ["senat", "2022-24", 0.034, 0.024, 0.044]], "lags": [["assemblee", 1, 0.042, 0.037, 0.046], ["assemblee", 2, 0.029, 0.024, 0.034], ["assemblee", 3, 0.021, 0.015, 0.026], ["assemblee", 4, 0.013, 0.007, 0.018], ["assemblee", 5, 0.012, 0.007, 0.018], ["assemblee", 10, 0.009, 0.003, 0.016], ["assemblee", 20, -0.003, -0.01, 0.004], ["assemblee", 50, -0.002, -0.013, 0.009], ["italia", 1, 0.038, 0.035, 0.042], ["italia", 2, 0.048, 0.045, 0.052], ["italia", 3, 0.033, 0.03, 0.037], ["italia", 4, 0.03, 0.026, 0.033], ["italia", 5, 0.024, 0.02, 0.028], ["italia", 10, 0.012, 0.009, 0.015], ["italia", 20, 0.002, -0.001, 0.006], ["italia", 50, -0.001, -0.005, 0.003], ["senat", 1, 0.026, 0.022, 0.03], ["senat", 2, 0.015, 0.011, 0.019], ["senat", 3, 0.012, 0.008, 0.016], ["senat", 4, 0.009, 0.005, 0.012], ["senat", 5, 0.007, 0.003, 0.011], ["senat", 10, -0.0, -0.004, 0.004], ["senat", 20, -0.001, -0.006, 0.004], ["senat", 50, -0.002, -0.008, 0.005], ["uk_commons", 1, 0.041, 0.038, 0.045], ["uk_commons", 2, 0.023, 0.02, 0.027], ["uk_commons", 3, 0.015, 0.011, 0.019], ["uk_commons", 4, 0.01, 0.007, 0.014], ["uk_commons", 5, 0.004, -0.0, 0.008], ["uk_commons", 10, -0.0, -0.004, 0.004], ["uk_commons", 20, -0.01, -0.015, -0.004], ["uk_commons", 50, -0.004, -0.014, 0.008], ["us_congress", 1, 0.035, 0.032, 0.039], ["us_congress", 2, 0.021, 0.018, 0.025], ["us_congress", 3, 0.012, 0.008, 0.016], ["us_congress", 4, 0.011, 0.007, 0.014], ["us_congress", 5, 0.01, 0.007, 0.014], ["us_congress", 10, -0.001, -0.006, 0.003], ["us_congress", 20, -0.002, -0.007, 0.002], ["us_congress", 50, -0.002, -0.011, 0.006]], "key": {"part_exclamation_assemblee": [0.246, null, null], "part_exclamation_senat": [0.253, null, null], "part_exclamation_uk_commons": [0.003, null, null], "part_exclamation_us_congress": [0.002, null, null], "part_exclamation_italia": [0.055, null, null], "ccc_A_origine": [0.517, 0.429, 0.601], "ccc_A_harmonise": [0.415, 0.305, 0.512], "ccc_V_origine": [0.521, 0.417, 0.608], "ccc_A_harmonise_uk": [0.33, 0.13, 0.519], "tendance_assemblee_A_h": [0.142, 0.126, 0.158], "tendance_assemblee_A_h_res": [0.092, 0.081, 0.102], "tendance_italia_A_h": [0.03, 0.016, 0.047], "tendance_italia_A_h_res": [0.035, 0.022, 0.047], "tendance_senat_A_h": [0.015, 0.004, 0.026], "tendance_senat_A_h_res": [0.012, 0.005, 0.021], "tendance_uk_commons_A_h": [0.07, 0.064, 0.076], "tendance_uk_commons_A_h_res": [0.01, 0.005, 0.014], "tendance_us_congress_A_h": [0.161, 0.154, 0.168], "tendance_us_congress_A_h_res": [0.028, 0.021, 0.034], "did_XIIIe → XIVe_A_h_res": [0.022, -0.002, 0.046], "did_XIIIe → XIVe_A_h": [0.053, 0.02, 0.087], "did_XIIIe → XIVe_A_orig": [0.082, 0.048, 0.119], "did_XIIIe → XIVe_anger_res": [0.011, -0.007, 0.026], "did_XIIIe → XIVe_V_h_res": [0.032, 0.011, 0.054], "did_XIVe → XVe_A_h_res": [0.016, -0.012, 0.041], "did_XIVe → XVe_A_h": [0.066, 0.029, 0.098], "did_XIVe → XVe_A_orig": [0.08, 0.045, 0.113], "did_XIVe → XVe_anger_res": [0.009, -0.007, 0.025], "did_XIVe → XVe_V_h_res": [0.041, 0.018, 0.065], "did_XVe → XVIe_A_h_res": [0.122, 0.087, 0.156], "did_XVe → XVIe_A_h": [0.158, 0.112, 0.201], "did_XVe → XVIe_A_orig": [0.135, 0.09, 0.178], "did_XVe → XVIe_anger_res": [0.013, -0.009, 0.039], "did_XVe → XVIe_V_h_res": [-0.089, -0.123, -0.057], "did_XIIIe → XIVe_A_h_res_discours15": [0.017, -0.038, 0.063], "did_XIVe → XVe_A_h_res_discours15": [0.025, -0.024, 0.08], "did_XVe → XVIe_A_h_res_discours15": [0.191, 0.119, 0.26], "electoral_assemblee seul": [0.036, -0.01, 0.097], "electoral_senat seul": [0.005, -0.015, 0.024], "electoral_uk_commons seul": [0.005, -0.01, 0.022], "electoral_us_congress seul": [-0.004, -0.024, 0.015], "electoral_italia seul": [0.002, -0.024, 0.03], "electoral_Assemblée − Sénat (législatives)": [-0.026, -0.065, 0.013], "electoral_Sénat − Assemblée (sénatoriales)": [0.003, -0.032, 0.036], "electoral_n_elections_total": [41.0, null, null], "electoral_max_abs_effet_seul": [0.036, null, null], "climat_local_assemblee_2017-22": [0.038, 0.03, 0.046], "climat_local_senat_2017-22": [0.029, 0.02, 0.039], "climat_local_assemblee_2022-24": [0.088, 0.072, 0.104], "climat_local_senat_2022-24": [0.034, 0.024, 0.044], "climat_local_did_XVe_XVIe": [0.045, 0.023, 0.068], "climat_local_lag1_assemblee": [0.042, 0.037, 0.046], "climat_local_lag10_assemblee": [0.009, 0.003, 0.016], "climat_local_lag1_italia": [0.038, 0.035, 0.042], "climat_local_lag10_italia": [0.012, 0.009, 0.015], "climat_local_lag1_senat": [0.026, 0.022, 0.03], "climat_local_lag10_senat": [-0.0, -0.004, 0.004], "climat_local_lag1_uk_commons": [0.041, 0.038, 0.045], "climat_local_lag10_uk_commons": [-0.0, -0.004, 0.004], "climat_local_lag1_us_congress": [0.035, 0.032, 0.039], "climat_local_lag10_us_congress": [-0.001, -0.006, 0.003], "asymetrie_apres_moins_avant_assemblee": [-0.022, -0.04, -0.004], "asymetrie_apres_moins_avant_italia": [-0.02, -0.031, -0.009], "asymetrie_apres_moins_avant_senat": [-0.009, -0.023, 0.006], "asymetrie_apres_moins_avant_uk_commons": [0.006, -0.01, 0.023], "asymetrie_apres_moins_avant_us_congress": [0.005, -0.009, 0.02], "ratio_colere_assemblee_Immigration & asile": [1.961, null, null], "ratio_colere_assemblee_International & défense": [1.722, null, null], "ratio_colere_italia_Immigration & asile": [3.031, null, null], "ratio_colere_italia_International & défense": [2.53, null, null], "ratio_colere_senat_Immigration & asile": [2.533, null, null], "ratio_colere_senat_International & défense": [2.122, null, null], "ratio_colere_uk_commons_Immigration & asile": [1.567, null, null], "ratio_colere_uk_commons_International & défense": [1.585, null, null], "ratio_colere_us_congress_Immigration & asile": [2.181, null, null], "ratio_colere_us_congress_International & défense": [2.204, null, null], "part_agenda_assemblee_min": [0.218, 0.18, 0.259], "part_agenda_assemblee_max": [0.442, 0.402, 0.48], "part_agenda_italia_min": [0.683, 0.394, 1.391], "part_agenda_italia_max": [0.025, -0.442, 0.25], "part_agenda_senat_min": [1.466, 0.853, 4.104], "part_agenda_senat_max": [0.309, -0.105, 0.559], "part_agenda_uk_commons_min": [0.335, 0.305, 0.363], "part_agenda_uk_commons_max": [0.885, 0.837, 0.935], "part_agenda_us_congress_min": [0.411, 0.392, 0.427], "part_agenda_us_congress_max": [0.882, 0.857, 0.907], "saut_12m_France 2022 : majorité relative": [0.052, -0.042, 0.153], "saut_12m_Royaume-Uni 2017 : gouvernement minoritaire": [0.023, -0.019, 0.069], "saut_12m_Italie 2013 : Sénat sans majorité": [0.08, 0.03, 0.134], "saut_12m_Italie 2018 : parlement sans majorité": [-0.011, -0.091, 0.073], "saut_12m_France 2017 : alternance, majorité absolue": [-0.018, -0.125, 0.074], "saut_12m_France 2012 : alternance, majorité absolue": [0.058, 0.008, 0.109], "saut_12m_Royaume-Uni 2010 : coalition majoritaire": [0.009, -0.041, 0.06], "saut_12m_Royaume-Uni 1997 : alternance, majorité absolue": [-0.035, -0.078, 0.017], "saut_24m_France 2022 : majorité relative": [0.096, 0.025, 0.166], "saut_24m_Royaume-Uni 2017 : gouvernement minoritaire": [0.028, 0.002, 0.056], "saut_24m_Italie 2013 : Sénat sans majorité": [0.036, -0.001, 0.075], "saut_24m_Italie 2018 : parlement sans majorité": [0.019, -0.03, 0.068], "saut_24m_France 2017 : alternance, majorité absolue": [0.002, -0.065, 0.059], "saut_24m_France 2012 : alternance, majorité absolue": [0.026, -0.023, 0.075], "saut_24m_Royaume-Uni 2010 : coalition majoritaire": [0.022, -0.011, 0.059], "saut_24m_Royaume-Uni 1997 : alternance, majorité absolue": [-0.001, -0.032, 0.035], "ecart_AN_senat_2021.5": [0.087, 0.014, 0.15], "ecart_AN_senat_2022.0": [0.044, -0.034, 0.123], "ecart_AN_senat_2022.5": [0.216, 0.155, 0.278], "ecart_AN_senat_2023.0": [0.119, 0.064, 0.17], "ecart_AN_senat_2023.5": [0.223, 0.169, 0.29], "ecart_AN_senat_2024.0": [0.077, 0.01, 0.147], "ratio_did_2022_sur_moyenne_placebos": [6.489, null, null], "ratio_climat_local_AN_2022_24_sur_2017_22": [2.327, null, null], "ratio_exclamation_france_sur_uk": [70.353, null, null], "rang_sur_100_apres_decalage_2022": [54.864, null, null], "moyenne_did_placebos_2012_2017": [0.019, null, null], "groupe_12m_étranger sans majorité (3 épisodes)": [0.031, -0.037, 0.046], "groupe_12m_étranger sans majorité (3 épisodes)_p": [0.101, null, null], "groupe_12m_étranger majorité claire (2 épisodes)": [-0.013, -0.041, 0.047], "groupe_12m_étranger majorité claire (2 épisodes)_p": [0.711, null, null], "groupe_12m_différence sans majorité − majorité claire": [0.044, -0.059, 0.062], "groupe_12m_différence sans majorité − majorité claire_p": [0.093, null, null], "groupe_24m_étranger sans majorité (3 épisodes)": [0.027, -0.024, 0.037], "groupe_24m_étranger sans majorité (3 épisodes)_p": [0.09, null, null], "groupe_24m_étranger majorité claire (2 épisodes)": [0.011, -0.037, 0.039], "groupe_24m_étranger majorité claire (2 épisodes)_p": [0.241, null, null], "groupe_24m_différence sans majorité − majorité claire": [0.017, -0.042, 0.056], "groupe_24m_différence sans majorité − majorité claire_p": [0.404, null, null], "seule_assemblee_XIIIe → XIVe_A_h_res": [0.012, -0.002, 0.027], "seule_assemblee_XIIIe → XIVe_anger_res": [0.001, -0.01, 0.012], "seule_assemblee_XIIIe → XIVe_V_h_res": [0.039, 0.026, 0.051], "seule_assemblee_XIVe → XVe_A_h_res": [0.02, 0.007, 0.034], "seule_assemblee_XIVe → XVe_anger_res": [-0.0, -0.01, 0.01], "seule_assemblee_XIVe → XVe_V_h_res": [0.013, 0.0, 0.027], "seule_assemblee_XVe → XVIe_A_h_res": [0.128, 0.109, 0.148], "seule_assemblee_XVe → XVIe_anger_res": [0.052, 0.037, 0.066], "seule_assemblee_XVe → XVIe_V_h_res": [-0.107, -0.125, -0.09], "seule_senat_XIIIe → XIVe_A_h_res": [-0.01, -0.029, 0.009], "seule_senat_XIIIe → XIVe_anger_res": [-0.01, -0.024, 0.004], "seule_senat_XIIIe → XIVe_V_h_res": [0.007, -0.008, 0.025], "seule_senat_XIVe → XVe_A_h_res": [0.004, -0.019, 0.026], "seule_senat_XIVe → XVe_anger_res": [-0.009, -0.022, 0.003], "seule_senat_XIVe → XVe_V_h_res": [-0.028, -0.048, -0.01], "seule_senat_XVe → XVIe_A_h_res": [0.005, -0.025, 0.033], "seule_senat_XVe → XVIe_anger_res": [0.04, 0.021, 0.06], "seule_senat_XVe → XVIe_V_h_res": [-0.018, -0.042, 0.01], "ratio_echauffement_AN_sur_senat_2022": [23.741, null, null], "rue_assemblee_Loi Travail : début des manifestations": [0.042, -0.014, 0.094], "rue_assemblee_Loi Travail : début des manifestations_bande_hasard": [null, -0.046, 0.097], "rue_assemblee_Gilets jaunes : premier samedi": [-0.029, -0.116, 0.042], "rue_assemblee_Gilets jaunes : premier samedi_bande_hasard": [null, -0.046, 0.097], "rue_assemblee_Assemblée en majorité relative": [0.022, -0.118, 0.131], "rue_assemblee_Assemblée en majorité relative_bande_hasard": [null, -0.046, 0.097], "rue_senat_Loi Travail : début des manifestations": [0.04, -0.01, 0.091], "rue_senat_Loi Travail : début des manifestations_bande_hasard": [null, -0.082, 0.088], "rue_senat_Gilets jaunes : premier samedi": [-0.016, -0.073, 0.032], "rue_senat_Gilets jaunes : premier samedi_bande_hasard": [null, -0.082, 0.088], "rue_senat_Assemblée en majorité relative": [0.009, -0.06, 0.083], "rue_senat_Assemblée en majorité relative_bande_hasard": [null, -0.082, 0.088], "r_colere_cooperation_assemblee": [-0.01, -0.015, -0.005], "r_colere_cooperation_italia": [0.001, -0.004, 0.006], "r_colere_cooperation_senat": [-0.02, -0.026, -0.014], "r_colere_cooperation_uk_commons": [0.004, -0.001, 0.008], "r_colere_cooperation_us_congress": [-0.012, -0.018, -0.007]}, "n_total": 1681102, "seules": [["assemblee", "XIIIe → XIVe", "A_h_res", 0.012, -0.002, 0.027], ["assemblee", "XIIIe → XIVe", "anger_res", 0.001, -0.01, 0.012], ["assemblee", "XIIIe → XIVe", "V_h_res", 0.039, 0.026, 0.051], ["assemblee", "XIVe → XVe", "A_h_res", 0.02, 0.007, 0.034], ["assemblee", "XIVe → XVe", "anger_res", -0.0, -0.01, 0.01], ["assemblee", "XIVe → XVe", "V_h_res", 0.013, 0.0, 0.027], ["assemblee", "XVe → XVIe", "A_h_res", 0.128, 0.109, 0.148], ["assemblee", "XVe → XVIe", "anger_res", 0.052, 0.037, 0.066], ["assemblee", "XVe → XVIe", "V_h_res", -0.107, -0.125, -0.09], ["senat", "XIIIe → XIVe", "A_h_res", -0.01, -0.029, 0.009], ["senat", "XIIIe → XIVe", "anger_res", -0.01, -0.024, 0.004], ["senat", "XIIIe → XIVe", "V_h_res", 0.007, -0.008, 0.025], ["senat", "XIVe → XVe", "A_h_res", 0.004, -0.019, 0.026], ["senat", "XIVe → XVe", "anger_res", -0.009, -0.022, 0.003], ["senat", "XIVe → XVe", "V_h_res", -0.028, -0.048, -0.01], ["senat", "XVe → XVIe", "A_h_res", 0.005, -0.025, 0.033], ["senat", "XVe → XVIe", "anger_res", 0.04, 0.021, 0.06], ["senat", "XVe → XVIe", "V_h_res", -0.018, -0.042, 0.01]], "rue": [["Loi Travail : début des manifestations", "assemblee", "A_h_res", 0.042, -0.014, 0.094, -0.046, 0.097], ["Gilets jaunes : premier samedi", "assemblee", "A_h_res", -0.029, -0.116, 0.042, -0.046, 0.097], ["Assemblée en majorité relative", "assemblee", "A_h_res", 0.022, -0.118, 0.131, -0.046, 0.097], ["Loi Travail : début des manifestations", "assemblee", "anger_res", -0.002, -0.03, 0.028, -0.03, 0.03], ["Gilets jaunes : premier samedi", "assemblee", "anger_res", 0.009, -0.037, 0.048, -0.03, 0.03], ["Assemblée en majorité relative", "assemblee", "anger_res", 0.04, -0.035, 0.114, -0.03, 0.03], ["Loi Travail : début des manifestations", "senat", "A_h_res", 0.04, -0.01, 0.091, -0.082, 0.088], ["Gilets jaunes : premier samedi", "senat", "A_h_res", -0.016, -0.073, 0.032, -0.082, 0.088], ["Assemblée en majorité relative", "senat", "A_h_res", 0.009, -0.06, 0.083, -0.082, 0.088], ["Loi Travail : début des manifestations", "senat", "anger_res", 0.013, -0.025, 0.053, -0.057, 0.042], ["Gilets jaunes : premier samedi", "senat", "anger_res", 0.008, -0.014, 0.03, -0.057, 0.042], ["Assemblée en majorité relative", "senat", "anger_res", 0.03, 0.001, 0.055, -0.057, 0.042]], "groupe": [[12, "étranger sans majorité (3 épisodes)", 0.031, -0.037, 0.046, 0.101], [12, "étranger majorité claire (2 épisodes)", -0.013, -0.041, 0.047, 0.711], [12, "différence sans majorité − majorité claire", 0.044, -0.059, 0.062, 0.093], [24, "étranger sans majorité (3 épisodes)", 0.027, -0.024, 0.037, 0.09], [24, "étranger majorité claire (2 épisodes)", 0.011, -0.037, 0.039, 0.241], [24, "différence sans majorité − majorité claire", 0.017, -0.042, 0.056, 0.404]]};
+const $ = s => document.querySelector(s);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const LAB = { assemblee: "Assemblée", senat: "Sénat", uk_commons: "Communes (UK)", us_congress: "Congrès (US)", italia: "Italie" };
+const PARL = ["assemblee", "senat", "uk_commons", "us_congress", "italia"];
+const fr = (v, d = 2, sign = true) => v == null ? "–" : ((sign && v > 0 ? "+" : "") + v.toFixed(d)).replace("-", "−").replace(".", ",");
+const ic = (lo, hi, d = 2) => `[${fr(lo, d, false)} ; ${fr(hi, d, false)}]`;
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function txt(parent, x, y, s, attrs = {}) { const t = el("text", Object.assign({ x, y, fill: "var(--ink2)", "font-size": 12, "font-family": "var(--f-body)" }, attrs), parent); t.textContent = s; return t; }
+const tip = $("#tip");
+function hover(node, html) {
+  node.style.cursor = "default";
+  node.addEventListener("pointermove", e => { tip.innerHTML = html; tip.hidden = false;
+    const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8); tip.style.left = x + "px"; tip.style.top = (e.clientY + 14) + "px"; });
+  node.addEventListener("pointerleave", () => tip.hidden = true);
+}
+function ticks(a, b, n = 5) {
+  const step0 = (b - a) / n, mag = Math.pow(10, Math.floor(Math.log10(step0))), r = step0 / mag;
+  const step = (r < 1.5 ? 1 : r < 3 ? 2 : r < 7 ? 5 : 10) * mag; const out = [];
+  for (let v = Math.ceil(a / step) * step; v <= b + 1e-9; v += step) out.push(+v.toFixed(10)); return out;
+}
+
+/* Graphique « points et moustaches » horizontal. rows: {label, v, lo, hi, color, band:[a,b], group} */
+function dots(id, rows, opt = {}) {
+  const box = $(id); box.innerHTML = "";
+  const W = Math.max(300, box.clientWidth), narrow = W < 520;
+  const labW = opt.labW ?? (narrow ? 120 : 210), rowH = opt.rowH ?? 30, top = 8, bottom = 34, right = 54;
+  const H = top + rows.length * rowH + bottom;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": opt.aria || "" }, box);
+  const vals = rows.flatMap(r => [r.lo, r.hi, r.v, ...(r.band || [])]).filter(v => v != null);
+  let a = Math.min(0, ...vals), b = Math.max(0, ...vals); const pad = (b - a) * .08; a -= pad; b += pad;
+  if (opt.domain) [a, b] = opt.domain;
+  const x = v => labW + (v - a) / (b - a) * (W - labW - right);
+  for (const t of ticks(a, b, W < 470 ? 2 : narrow ? 4 : 6)) {
+    el("line", { x1: x(t), x2: x(t), y1: top, y2: H - bottom + 4, stroke: "var(--rule)" }, svg);
+    txt(svg, x(t), H - bottom + 18, fr(t, opt.dec ?? 2, false), { "text-anchor": "middle", "font-size": 11, "font-family": "var(--f-data)" });
+  }
+  el("line", { x1: x(0), x2: x(0), y1: top, y2: H - bottom + 4, stroke: "var(--ink2)", "stroke-width": 1.2 }, svg);
+  if (opt.xlabel) txt(svg, labW, H - 2, opt.xlabel, { "font-size": 11 });
+  rows.forEach((r, i) => {
+    const y = top + i * rowH + rowH / 2;
+    if (r.sep) el("line", { x1: 0, x2: W, y1: y - rowH / 2, y2: y - rowH / 2, stroke: "var(--rule)", "stroke-dasharray": "2 3" }, svg);
+    const words = r.label.split(" "), lines = []; let cur = "";
+    const maxc = Math.floor(labW / 6.6);
+    for (const w of words) { if ((cur + " " + w).trim().length > maxc && cur) { lines.push(cur); cur = w; } else cur = (cur + " " + w).trim(); }
+    lines.push(cur);
+    lines.slice(0, 2).forEach((l, k) => txt(svg, labW - 10, y + 4 + (k - (Math.min(lines.length, 2) - 1) / 2) * 13, l,
+      { "text-anchor": "end", fill: r.strong ? "var(--ink)" : "var(--ink2)", "font-weight": r.strong ? 600 : 400 }));
+    if (r.band) el("rect", { x: x(r.band[0]), width: Math.max(1, x(r.band[1]) - x(r.band[0])), y: y - 9, height: 18, fill: "var(--band)", rx: 2 }, svg);
+    const g = el("g", {}, svg);
+    if (r.lo != null) el("line", { x1: x(r.lo), x2: x(r.hi), y1: y, y2: y, stroke: r.color, "stroke-width": 2.2, "stroke-linecap": "round" }, g);
+    el("circle", { cx: x(r.v), cy: y, r: 5.5, fill: r.color, stroke: "var(--sheet)", "stroke-width": 1.5 }, g);
+    txt(g, x(Math.max(r.hi ?? r.v, r.v)) + 8, y + 4, fr(r.v, opt.dec ?? 2, opt.sign ?? true) + (opt.unit ?? ""), { fill: r.color, "font-size": 11, "font-family": "var(--f-data)" });
+    el("rect", { x: 0, y: y - rowH / 2, width: W, height: rowH, fill: "transparent" }, g);
+    hover(g, `${r.label}<br>${fr(r.v, 3)}${r.lo != null ? " " + ic(r.lo, r.hi, 3) : ""}${r.band ? "<br>placebo 95 % " + ic(r.band[0], r.band[1], 3) : ""}`);
+  });
+}
+
+/* Courbe avec bande d'IC. pts: [[x, v, lo, hi]] */
+function line(id, pts, opt = {}) {
+  const box = $(id); box.innerHTML = "";
+  const W = Math.max(300, box.clientWidth), H = opt.H ?? 260, L = 44, R = 14, T = 14, B = 30;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": opt.aria || "" }, box);
+  const xs = pts.map(p => p[0]); const x0 = Math.min(...xs), x1 = Math.max(...xs) + .5;
+  const vs = pts.flatMap(p => [p[2], p[3]]); let a = Math.min(0, ...vs), b = Math.max(...vs); const pad = (b - a) * .08; a -= pad; b += pad;
+  const X = v => L + (v - x0) / (x1 - x0) * (W - L - R), Y = v => T + (b - v) / (b - a) * (H - T - B);
+  if (opt.shade) el("rect", { x: X(opt.shade[0]), width: X(opt.shade[1]) - X(opt.shade[0]), y: T, height: H - T - B, fill: "var(--tint)" }, svg);
+  for (const t of ticks(a, b, 5)) { el("line", { x1: L, x2: W - R, y1: Y(t), y2: Y(t), stroke: "var(--rule)" }, svg);
+    txt(svg, L - 6, Y(t) + 4, fr(t, 2, false), { "text-anchor": "end", "font-size": 11, "font-family": "var(--f-data)" }); }
+  el("line", { x1: L, x2: W - R, y1: Y(0), y2: Y(0), stroke: "var(--ink2)", "stroke-width": 1.2 }, svg);
+  const yrStep = W < 520 ? 4 : 2;
+  for (let yr = Math.ceil(x0); yr <= x1; yr += 1) if (yr % yrStep === 0) txt(svg, X(yr), H - 10, yr, { "text-anchor": "middle", "font-size": 11, "font-family": "var(--f-data)" });
+  (opt.marks || []).forEach(([m, lab]) => { el("line", { x1: X(m), x2: X(m), y1: T, y2: H - B, stroke: "var(--ink2)", "stroke-dasharray": "2 3" }, svg);
+    const fits = X(m) + 4 + lab.length * 6 < W - R;   /* étiquette à gauche du trait si elle déborderait */
+    txt(svg, fits ? X(m) + 4 : X(m) - 4, T + 11, lab, { "font-size": 10.5, "text-anchor": fits ? "start" : "end" }); });
+  const c = opt.color ?? "var(--fever)", mid = p => X(p[0] + .25);
+  el("path", { d: "M" + pts.map(p => `${mid(p)},${Y(p[3])}`).join("L") + "L" + pts.slice().reverse().map(p => `${mid(p)},${Y(p[2])}`).join("L") + "Z",
+    fill: c, "fill-opacity": .14 }, svg);
+  el("path", { d: "M" + pts.map(p => `${mid(p)},${Y(p[1])}`).join("L"), fill: "none", stroke: c, "stroke-width": 2.2 }, svg);
+  pts.forEach(p => { const g = el("g", {}, svg);
+    el("circle", { cx: mid(p), cy: Y(p[1]), r: 3.4, fill: c }, g);
+    el("rect", { x: mid(p) - 6, y: T, width: 12, height: H - T - B, fill: "transparent" }, g);
+    const sem = Number.isInteger(p[0]) ? "1er sem. " + p[0] : "2e sem. " + Math.floor(p[0]);
+    hover(g, `${sem}<br>${fr(p[1], 3)} σ ${ic(p[2], p[3], 3)}`); });
+}
+
+/* ---------- contenu ---------- */
+const K = k => D.key[k];
+$("#n-total").textContent = D.n_total.toLocaleString("fr-FR");
+document.querySelectorAll("[data-k]").forEach(n => { const v = K(n.dataset.k); if (!v) return;
+  const f = n.dataset.fmt; n.textContent = f === "int" ? Math.round(v[0]) : f === "x" ? fr(v[0], 1, false) :
+    f === "sig" ? fr(v[0]) + " σ " + ic(v[1], v[2]) : f === "v" ? fr(v[0]) : f === "v1" ? fr(v[0], 1, false) : f === "v2" ? fr(v[0], 2, false) : fr(v[0], 2, false) + (v[1] != null ? " " + ic(v[1], v[2]) : ""); });
+const rd = [
+  ["×" + fr(K("ratio_exclamation_france_sur_uk")[0], 0, false), "discours français avec « ! » face aux Communes : une convention de greffier, pas une émotion", false],
+  [String(Math.round(K("electoral_n_elections_total")[0])), "élections étudiées, et aucune fièvre pré-électorale", false],
+  [fr(K("did_XVe → XVIe_A_h_res")[0]) + " σ", "pour l'Assemblée face au Sénat quand la majorité devient relative, contre " + fr(K("did_XIVe → XVe_A_h_res")[0]) + " σ en 2017", true]];
+$("#readings").innerHTML = rd.map(([v, l, h]) => `<div class="reading"><span class="v${h ? " hot" : ""}">${v}</span><span class="l">${l}</span></div>`).join("");
+
+const state = { trend: "both", event: "A_h_res", leg: "tous", mech: "XVe → XVIe", maj: "24", seules: "A_h_res" };
+function render() {
+  const ex = PARL.map(s => ({ label: LAB[s], v: D.excl[s] * 100, color: s === "assemblee" || s === "senat" ? "var(--fever)" : "var(--cool)", strong: true }));
+  dots("#c-excl", ex, { unit: " %", dec: 1, sign: false, xlabel: "% des discours", labW: 110, aria: "Part des discours avec point d'exclamation" });
+  const NOMS = { exclamation_density: "Points d'exclamation", nrc_A_q90: "Mots les plus intenses", mean_words_per_sentence: "Longueur des phrases",
+    nrc_V_mean_abs_neutral: "Écart à un ton neutre", nrc_A_mean: "Intensité moyenne des mots", ctx_lexical_emotional_magnitude_mean: "Charge émotionnelle des mots",
+    repeated_punctuation_density: "Ponctuation répétée (« ?! »)", interruption_cue_present: "Interruptions notées", native_applause_cue: "Applaudissements notés",
+    ctx_negative_high_arousal_fraction: "Mots de colère", en_emphasis_density: "Mots d'insistance", native_laughter_cue: "Rires notés",
+    native_interruption_cue: "Interruptions (texte original)", en_confrontation_density: "Mots de confrontation" };
+  const et = D.eta.slice().sort((p, q) => q[2] - p[2]).slice(0, 7).map(r => ({ label: (NOMS[r[0]] || r[0]) + " · poids " + fr(r[1], r[1] % 1 ? 2 : 0, false), v: r[2] * 100, color: r[0] === "exclamation_density" || r[0] === "mean_words_per_sentence" ? "var(--fever)" : "var(--muted)" }));
+  dots("#c-eta", et, { unit: " %", dec: 1, sign: false, xlabel: "part expliquée par le pays (η², %)", labW: 170, rowH: 26, aria: "Mesures dépendantes du pays" });
+
+  dots("#c-rue", D.rue.filter(r => r[2] === "A_h_res").map(r => ({ label: `${r[0].split(" :")[0]} · ${LAB[r[1]]}`, v: r[3], lo: r[4], hi: r[5], band: [r[6], r[7]],
+    color: r[0].startsWith("Assemblée") ? "var(--muted)" : r[1] === "assemblee" ? "var(--fever)" : "var(--cool)" })).filter(r => !r.label.startsWith("Assemblée en")),
+    { xlabel: "σ, 12 mois après − 12 mois avant", labW: 150, aria: "Colères de rue" });
+  const LS = { "XIIIe → XIVe": "2012", "XIVe → XVe": "2017", "XVe → XVIe": "2022" };
+  dots("#c-seules", D.seules.filter(r => r[2] === state.seules).map(r => ({ label: `${LS[r[1]]} · ${LAB[r[0]]}`, v: r[3], lo: r[4], hi: r[5],
+    color: r[0] === "assemblee" ? "var(--fever)" : "var(--cool)", strong: r[1] === "XVe → XVIe", sep: r[0] === "senat" && r[1] === "XIIIe → XIVe" })),
+    { xlabel: "σ, changement d'une législature à l'autre", labW: 120, rowH: 26, aria: "Chaque chambre seule" });
+  $("#seules-note").innerHTML = state.seules === "anger_res"
+    ? "<b>Comment lire.</b> Les mots de colère montent un peu en 2022 <b>dans les deux chambres</b> : là, on voit sans doute le climat du pays. Mais ce n'est pas ce qui distingue l'Assemblée."
+    : state.seules === "V_h_res" ? "<b>Comment lire.</b> En 2022, la tonalité de l'Assemblée devient nettement plus négative ; celle du Sénat bouge à peine."
+    : "<b>Comment lire.</b> Chaque chambre est comparée à elle-même, d'une législature à la suivante (0 = pas de changement). En 2022, l'Assemblée s'échauffe nettement ; le Sénat, qui débat des mêmes textes dans le même pays, ne bouge pas.";
+
+  const tr = []; PARL.forEach(s => ["A_h", "A_h_res"].forEach(m => { if (state.trend !== "both" && state.trend !== m) return;
+    const r = D.trend.find(t => t[0] === s && t[1] === m);
+    tr.push({ label: `${LAB[s]} ${r[5]}-${r[6]}` + (state.trend === "both" ? (m === "A_h" ? " · brute" : " · sujet constant") : ""), v: r[2], lo: r[3], hi: r[4], color: m === "A_h" ? "var(--muted)" : "var(--cool)", strong: m === "A_h_res" }); }));
+  dots("#c-trend", tr, { xlabel: "σ par décennie", rowH: state.trend === "both" ? 24 : 32, aria: "Tendances par parlement" });
+
+  const EN = { "assemblee seul": "Assemblée", "senat seul": "Sénat", "uk_commons seul": "Communes (UK)", "us_congress seul": "Congrès (US)", "italia seul": "Italie",
+    "Assemblée − Sénat (législatives)": "Assemblée − Sénat, législatives", "Sénat − Assemblée (sénatoriales)": "Sénat − Assemblée, sénatoriales" };
+  dots("#c-elec", D.elec.map((r, i) => ({ label: `${EN[r[0]] || r[0]} (${r[6]} élections)`, v: r[1], lo: r[2], hi: r[3], band: [r[4], r[5]], color: "var(--ink)", sep: i === 5 })),
+    { xlabel: "σ, 12 mois avant l'élection", aria: "Effet pré-électoral" });
+
+  const unit = { A_h_res: "activation", V_h_res: "valence", anger_res: "colère", exclamation_present: "« ! »" }[state.event];
+  const DEF = { A_h_res: "Activation : intensité des mots employés, d'après le lexique NRC appliqué à la traduction anglaise.",
+    V_h_res: "Valence : tonalité positive (haut) ou négative (bas) des mots employés.",
+    anger_res: "Colère : part des mots à la fois négatifs (valence < 0,4) et très activés (activation > 0,6) dans le lexique NRC.", exclamation_present: "" };
+  line("#c-event", D.event[state.event], { shade: [2022.5, 2024.5], marks: [[2012.45, "alternance"], [2017.45, "alternance"], [2022.47, "majorité relative"]],
+    color: state.event === "exclamation_present" ? "var(--muted)" : "var(--fever)", aria: "Écart Assemblée − Sénat par semestre, " + unit });
+  $("#event-note").textContent = state.event === "exclamation_present"
+    ? "Le « ! » monte dès 2017 : le Sénat en écrit de moins en moins. C'est une dérive de convention, et la raison pour laquelle notre mesure l'exclut."
+    : "Comment lire : chaque point est un semestre. Il indique de combien l'Assemblée est au-dessus du Sénat, par rapport à leur écart habituel de 2008-2012 (0 = même écart qu'alors). " + DEF[state.event] + " Sujet et longueur neutralisés ; la bande colorée est la marge d'incertitude.";
+
+  const LL = { "XIIIe → XIVe": "2012 · alternance, majorité absolue", "XIVe → XVe": "2017 · alternance, majorité absolue", "XVe → XVIe": "2022 · majorité relative" };
+  dots("#c-leg", D.leg.filter(r => r[1] === "A_h_res" && r[2] === state.leg).map(r => ({ label: LL[r[0]], v: r[3], lo: r[4], hi: r[5],
+    color: r[0] === "XVe → XVIe" ? "var(--fever)" : "var(--muted)", strong: r[0] === "XVe → XVIe" })), { xlabel: "σ, Assemblée − Sénat", rowH: 54, labW: 150, aria: "Doubles différences par législature" });
+
+  const mrows = D.mech.filter(r => r[0] === state.mech).sort((p, q) => p[2] - q[2]);
+  dots("#c-mech", mrows.map(r => ({ label: r[1], v: r[2], lo: r[3], hi: r[4], color: r[4] < 0 ? "var(--cool)" : r[3] > 0 ? "var(--fever)" : "var(--muted)" })),
+    { xlabel: "σ, Assemblée − Sénat", rowH: 26, domain: [-0.25, 0.25], aria: "Mécanismes" });
+
+  const LEGS = ["2007-12", "2012-17", "2017-22", "2022-24"], cr = [];
+  LEGS.forEach((l, i) => ["assemblee", "senat"].forEach(s => { const r = D.climat.find(c => c[0] === s && c[1] === l);
+    cr.push({ label: `${l} · ${LAB[s]}`, v: r[2], lo: r[3], hi: r[4], color: s === "assemblee" ? "var(--fever)" : "var(--cool)", strong: l === "2022-24", sep: i > 0 && s === "assemblee" }); }));
+  dots("#c-climat", cr, { xlabel: "climat local (r réel − r placebo)", dec: 3, rowH: 24, aria: "Climat local par législature" });
+
+  dots("#c-maj", D.maj.filter(r => String(r[0]) === state.maj).map(r => ({ label: r[1], v: r[3], lo: r[4], hi: r[5], band: [r[6], r[7]],
+    color: r[2] === "sans majorité" ? "var(--fever)" : "var(--cool)", strong: r[2] === "sans majorité" })), { xlabel: "σ, après − avant", aria: "Saut après perte de majorité" });
+}
+
+function heat() {
+  const th = [...new Set(D.themes.map(t => t[1]))];
+  const fever = css("--fever"), cool = css("--cool");
+  let h = "<thead><tr><th></th>" + th.map(t => `<th scope="col">${t}</th>`).join("") + "</tr></thead><tbody>";
+  for (const s of PARL) { h += `<tr><th scope="row">${LAB[s]}</th>`;
+    for (const t of th) { const r = D.themes.find(x => x[0] === s && x[1] === t);
+      if (!r) { h += "<td>–</td>"; continue; }
+      const v = r[3], k = Math.min(1, Math.abs(Math.log(v)) / Math.log(3)), col = v >= 1 ? fever : cool;
+      const strong = k > .55;
+      h += `<td title="${LAB[s]} · ${t} : ${fr(v, 2, false)} (${r[2].toLocaleString("fr-FR")} discours)" style="background:color-mix(in srgb, ${col} ${Math.round(k * 85)}%, transparent);${strong ? "color:var(--sheet);font-weight:600" : ""}">${fr(v, 1, false)}</td>`; }
+    h += "</tr>"; }
+  $("#t-heat").innerHTML = h + "</tbody>";
+}
+
+function seg(id, key) { document.querySelectorAll(id + " button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(id + " button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  state[key] = b.dataset.v; render(); })); }
+seg("#s-trend", "trend"); seg("#s-seules", "seules"); seg("#s-event", "event"); seg("#s-leg", "leg"); seg("#s-mech", "mech"); seg("#s-maj", "maj");
+
+function thermo() { const r = K("did_XVe → XVIe_A_h_res")[0] / 0.2; const h = 40 + Math.min(1, r) * 150;
+  const m = $("#mercury"); m.setAttribute("height", h); m.setAttribute("y", 220 - h); }
+render(); heat(); requestAnimationFrame(thermo);
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(render, 120); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", heat);
+new MutationObserver(heat).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+</script>
+
+</body>
+</html>
